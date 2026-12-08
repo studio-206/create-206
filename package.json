@@ -49,7 +49,7 @@
     "commander": "2.20.0",
     "conf": "10.2.0",
     "cpy": "7.3.0",
-    "cross-spawn": "6.0.5",
+    "cross-spawn": "6.0.8",
     "eslint": "^8.57.0",
     "fs-extra": "^11.2.0",
     "glob": "8.0.3",

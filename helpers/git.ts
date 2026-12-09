@@ -1,4 +1,3 @@
-/* eslint-disable import/no-extraneous-dependencies */
 import { execSync } from "child_process";
 import fs from "fs";
 import path from "path";
@@ -7,7 +6,9 @@ function isInGitRepository(): boolean {
   try {
     execSync("git rev-parse --is-inside-work-tree", { stdio: "ignore" });
     return true;
-  } catch (_) {}
+  } catch {
+    // ignore
+  }
   return false;
 }
 
@@ -15,7 +16,9 @@ function isInMercurialRepository(): boolean {
   try {
     execSync("hg --cwd . root", { stdio: "ignore" });
     return true;
-  } catch (_) {}
+  } catch {
+    // ignore
+  }
   return false;
 }
 
@@ -23,7 +26,9 @@ function isDefaultBranchSet(): boolean {
   try {
     execSync("git config init.defaultBranch", { stdio: "ignore" });
     return true;
-  } catch (_) {}
+  } catch {
+    // ignore
+  }
   return false;
 }
 
@@ -47,11 +52,13 @@ export function tryGitInit(root: string): boolean {
       stdio: "ignore",
     });
     return true;
-  } catch (e) {
+  } catch {
     if (didInit) {
       try {
         fs.rmSync(path.join(root, ".git"), { recursive: true, force: true });
-      } catch (_) {}
+      } catch {
+        // ignore
+      }
     }
     return false;
   }

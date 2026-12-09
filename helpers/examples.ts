@@ -1,12 +1,7 @@
-import { createWriteStream, promises as fs } from "fs";
-import got from "got";
+import { promises as fs } from "fs";
 import { tmpdir } from "os";
 import { join } from "path";
-import { Stream } from "stream";
-import tar from "tar";
-import { promisify } from "util";
-
-const pipeline = promisify(Stream.pipeline);
+import * as tar from "tar";
 
 export type RepoInfo = {
   username: string;
@@ -16,8 +11,8 @@ export type RepoInfo = {
 };
 
 export async function isUrlOk(url: string): Promise<boolean> {
-  const res = await got.head(url).catch(e => e);
-  return res.statusCode === 200;
+  const res = await fetch(url, { method: "HEAD" }).catch(() => null);
+  return res?.status === 200;
 }
 
 export async function getRepoInfo(url: URL, examplePath?: string): Promise<RepoInfo | undefined> {
@@ -33,13 +28,13 @@ export async function getRepoInfo(url: URL, examplePath?: string): Promise<RepoI
     // In this case "t" will be an empty string while the next part "_branch" will be undefined
     (t === "" && _branch === undefined)
   ) {
-    const infoResponse = await got(`https://api.github.com/repos/${username}/${name}`).catch(
-      e => e,
+    const infoResponse = await fetch(`https://api.github.com/repos/${username}/${name}`).catch(
+      () => null,
     );
-    if (infoResponse.statusCode !== 200) {
+    if (infoResponse?.status !== 200) {
       return;
     }
-    const info = JSON.parse(infoResponse.body);
+    const info = await infoResponse.json();
     return { username, name, branch: info["default_branch"], filePath };
   }
 
@@ -77,7 +72,11 @@ export function existsInRepo(nameOrUrl: string, branch: string): Promise<boolean
 
 async function downloadTar(url: string) {
   const tempFile = join(tmpdir(), `next.js-cna-example.temp-${Date.now()}`);
-  await pipeline(got.stream(url), createWriteStream(tempFile));
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`Failed to download ${url}: ${res.status} ${res.statusText}`);
+  }
+  await fs.writeFile(tempFile, Buffer.from(await res.arrayBuffer()));
   return tempFile;
 }
 

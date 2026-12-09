@@ -1,7 +1,6 @@
-/* eslint-disable import/no-extraneous-dependencies */
 import type { PackageManager } from "./get-pkg-manager";
-import chalk from "chalk";
-import spawn from "cross-spawn";
+import { spawn } from "cross-spawn";
+import { styleText } from "util";
 
 interface InstallArgs {
   /**
@@ -41,7 +40,7 @@ export function install(
    */
   return new Promise((resolve, reject) => {
     let args: string[];
-    let command = packageManager;
+    const command = packageManager;
     const useYarn = packageManager === "yarn";
 
     if (dependencies && dependencies.length) {
@@ -72,9 +71,9 @@ export function install(
        */
       args = ["install"];
       if (!isOnline) {
-        console.log(chalk.yellow("You appear to be offline."));
+        console.log(styleText("yellow", "You appear to be offline."));
         if (useYarn) {
-          console.log(chalk.yellow("Falling back to the local Yarn cache."));
+          console.log(styleText("yellow", "Falling back to the local Yarn cache."));
           console.log();
           args.push("--offline");
         } else {
@@ -104,7 +103,7 @@ export function install(
         DISABLE_OPENCOLLECTIVE: "1",
       },
     });
-    child.on("close", code => {
+    child.on("close", (code: number | null) => {
       if (code !== 0) {
         reject({ command: `${command} ${args.join(" ")}` });
         return;

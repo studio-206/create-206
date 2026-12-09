@@ -1,11 +1,16 @@
 {
   "compilerOptions": {
-    "target": "es2019",
-    "moduleResolution": "node",
+    "target": "es2022",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "noEmit": true,
     "strict": true,
     "resolveJsonModule": true,
     "esModuleInterop": true,
-    "skipLibCheck": false
+    "skipLibCheck": false,
+    "types": ["node"],
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true
   },
-  "exclude": ["templates", "dist"]
+  "exclude": ["templates", "dist", "my-app", "node_modules"]
 }

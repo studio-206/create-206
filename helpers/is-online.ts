@@ -1,6 +1,5 @@
 import { execSync } from "child_process";
 import dns from "dns";
-import url from "url";
 
 function getProxy(): string | undefined {
   if (process.env.https_proxy) {
@@ -10,7 +9,7 @@ function getProxy(): string | undefined {
   try {
     const httpsProxy = execSync("npm config get https-proxy").toString().trim();
     return httpsProxy !== "null" ? httpsProxy : undefined;
-  } catch (e) {
+  } catch {
     return;
   }
 }
@@ -27,7 +26,12 @@ export function getOnline(): Promise<boolean> {
         return resolve(false);
       }
 
-      const { hostname } = url.parse(proxy);
+      let hostname: string | undefined;
+      try {
+        hostname = new URL(proxy).hostname;
+      } catch {
+        hostname = undefined;
+      }
       if (!hostname) {
         return resolve(false);
       }

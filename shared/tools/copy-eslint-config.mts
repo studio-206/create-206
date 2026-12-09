@@ -6,12 +6,12 @@
  * - `./templates/sanity-pages/packages/eslint-config-studio-206`
  */
 
-import fs from "fs-extra";
-import { templateSlugs } from "./constants";
+import fs from "fs";
+import { templateSlugs } from "./constants.mts";
 
 const makeDir = (slug: string) => `./templates/${slug}/packages/eslint-config-studio-206`;
 
 templateSlugs.forEach(slug => {
-  fs.copySync("./shared/src/eslint-config-studio-206", makeDir(slug));
+  fs.cpSync("./shared/src/eslint-config-studio-206", makeDir(slug), { recursive: true });
   console.log("Updating eslint-config for", slug);
 });

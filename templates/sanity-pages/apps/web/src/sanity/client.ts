@@ -1,4 +1,5 @@
 import type { SanityClient } from "next-sanity";
+
 import { createClient } from "@sanity/client/stega";
 
 export function getClient(previewToken?: string): SanityClient {

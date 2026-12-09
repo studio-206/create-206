@@ -1,14 +1,13 @@
 // ./src/pages/index.tsx
-
+import { InferGetStaticPropsType } from "next";
 import { SanityDocument } from "next-sanity";
 
 import { getClient } from "@/sanity/client";
-import { token } from "@/sanity/token";
 import { POSTS_QUERY, SETTINGS_QUERY } from "@/sanity/queries";
+import { token } from "@/sanity/token";
 
-import { InferGetStaticPropsType } from "next";
-import { LiveQueryWrapper } from "@/components/sanity/LivePreviewWrapper";
 import Posts from "@/components/pageComponents/Posts";
+import { LiveQueryWrapper } from "@/components/sanity/LivePreviewWrapper";
 
 export default function Home(props: InferGetStaticPropsType<typeof getStaticProps>) {
   const isEnabled = props.draftMode;

@@ -1,4 +1,5 @@
 import Head from "next/head";
+
 import { SanityImage } from "./CMSImage";
 
 export type SEOType = {

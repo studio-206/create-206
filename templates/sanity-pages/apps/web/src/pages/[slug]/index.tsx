@@ -1,11 +1,12 @@
 import { GetStaticPaths, InferGetStaticPropsType } from "next";
+import { SanityDocument } from "next-sanity";
 
-import Post from "@/components/pageComponents/Post";
+import { getClient } from "@/sanity/client";
 import { POST_QUERY, POSTS_SLUG_QUERY, SETTINGS_QUERY } from "@/sanity/queries";
 import { token } from "@/sanity/token";
-import { getClient } from "@/sanity/client";
+
+import Post from "@/components/pageComponents/Post";
 import { LiveQueryWrapper } from "@/components/sanity/LivePreviewWrapper";
-import { SanityDocument } from "next-sanity";
 
 export default function SinglePost(props: InferGetStaticPropsType<typeof getStaticProps>) {
   const isEnabled = props.draftMode;

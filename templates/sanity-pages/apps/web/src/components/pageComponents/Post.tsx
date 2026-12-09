@@ -1,9 +1,10 @@
 import { SanityDocument } from "next-sanity";
+
 import { PortableText } from "@portabletext/react";
 
 export default function Post({ data }: { data?: SanityDocument }) {
   if (!data) {
-    console.log(`Post data empty`);
+    console.log("Post data empty");
     return null;
   }
 

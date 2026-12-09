@@ -1,8 +1,10 @@
-import React, { useEffect, PropsWithChildren } from "react";
+import { useRouter } from "next/router";
+import React, { PropsWithChildren, useEffect } from "react";
+
+import { revalidatePath } from "@/utils/revalidate-path";
+
 import { SanityImage } from "./CMSImage";
 import SEO, { SEOType } from "./SEO";
-import { useRouter } from "next/router";
-import { revalidatePath } from "@/utils/revalidate-path";
 
 type LayoutProps = PropsWithChildren<{
   favicon: SanityImage;

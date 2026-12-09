@@ -1,8 +1,10 @@
-import { getClient } from "@/sanity/client";
 import { useNextSanityImage } from "next-sanity-image";
-import { Image as ImageType, ImageAsset } from "@sanity/types";
 import Image, { ImageProps } from "next/image";
 import { tv } from "tailwind-variants";
+
+import { getClient } from "@/sanity/client";
+
+import { ImageAsset, Image as ImageType } from "@sanity/types";
 
 export type SanityImage = ImageType & { asset: ImageAsset; alt?: string; _key: string };
 
@@ -30,7 +32,8 @@ const CMSImage = ({
   fit = "cover",
   sizes = "100vw",
 }: ImageComponentProps) => {
-  const imageProps = useNextSanityImage(getClient(), src);
+  // Copy so the hook's return value isn't mutated below.
+  const imageProps = { ...useNextSanityImage(getClient(), src) };
 
   if (layout === "fill") {
     delete (imageProps as ImageProps).width;

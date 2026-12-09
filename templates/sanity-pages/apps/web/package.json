@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
@@ -21,7 +21,7 @@
     "@types/react-dom": "18.2.4",
     "autoprefixer": "^10.4.13",
     "blurhash": "^2.0.5",
-    "eslint-config-studio-206": "*",
+    "eslint-config-studio-206": "workspace:*",
     "next": "13.4.4",
     "next-sanity": "^7.0.10",
     "next-sanity-image": "^6.1.1",
@@ -35,6 +35,7 @@
     "typescript": "5.1.3"
   },
   "devDependencies": {
-    "@sanity/types": "^3.28.0"
+    "@sanity/types": "^3.28.0",
+    "eslint": "^10.16.0"
   }
 }

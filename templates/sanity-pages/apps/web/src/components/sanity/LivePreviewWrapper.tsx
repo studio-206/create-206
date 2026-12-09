@@ -1,7 +1,9 @@
+import { PropsWithChildren } from "react";
+
+import { LiveQueryData } from "./LiveQueryData";
+
 import { Slot } from "@radix-ui/react-slot";
 import { QueryParams } from "@sanity/client";
-import { PropsWithChildren } from "react";
-import { LiveQueryData } from "./LiveQueryData";
 
 type PreviewWrapperProps<T> = PropsWithChildren<{
   /**

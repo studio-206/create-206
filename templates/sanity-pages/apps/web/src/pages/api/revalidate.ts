@@ -14,7 +14,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     // e.g. for "/blog/[slug]" this should be "/blog/post-1"
     await res.revalidate(path);
     return res.json({ revalidated: true });
-  } catch (err) {
+  } catch {
     // If there was an error, Next.js will continue
     // to show the last successfully generated page
     return res.status(500).send("Error revalidating");

@@ -9,27 +9,27 @@
     "start": "sanity start",
     "build": "sanity build",
     "deploy": "sanity deploy",
-    "deploy-graphql": "sanity graphql deploy"
+    "deploy-graphql": "sanity graphql deploy",
+    "lint": "eslint .",
+    "check-types": "tsc --noEmit"
   },
   "keywords": [
     "sanity"
   ],
   "dependencies": {
-    "@sanity/icons": "^3.7.4",
-    "@sanity/vision": "^5.12.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-is": "^18.2.0",
-    "rxjs": "^7.8.1",
-    "sanity": "^5.12.0",
-    "styled-components": "^6.0.7"
+    "@sanity/icons": "^5.4.1",
+    "@sanity/vision": "^6.28.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sanity": "^6.28.0",
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
-    "@sanity/eslint-config-studio": "^6.0.0",
-    "@types/react": "^18.0.25",
-    "eslint": "^8.6.0",
-    "prettier": "^3.0.2",
+    "@sanity/eslint-config-studio": "^7.0.0",
+    "@types/react": "19.3.3",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
     "tsconfig": "workspace:*",
-    "typescript": "^5.1.6"
+    "typescript": "6.0.3"
   }
 }

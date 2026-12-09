@@ -1,6 +1,6 @@
-import type { SanityClient } from "next-sanity";
+import { createClient, type SanityClient } from "next-sanity";
 
-import { createClient } from "@sanity/client/stega";
+export const studioUrl = process.env.NEXT_PUBLIC_SANITY_STUDIO_URL || "http://localhost:3333";
 
 export function getClient(previewToken?: string): SanityClient {
   return createClient({
@@ -8,10 +8,10 @@ export function getClient(previewToken?: string): SanityClient {
     dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
     apiVersion: process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2022-03-07",
     useCdn: !previewToken,
-    perspective: previewToken ? "previewDrafts" : "published",
+    perspective: previewToken ? "drafts" : "published",
     stega: {
-      enabled: previewToken ? true : false,
-      studioUrl: "localhost:3333",
+      enabled: !!previewToken,
+      studioUrl,
     },
     token: previewToken,
   });

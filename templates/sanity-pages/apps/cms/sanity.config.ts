@@ -1,5 +1,5 @@
 import { deskStructure } from "./deskStructure";
-import { locate } from "./lib/locate";
+import { locations } from "./lib/locate";
 import { schemaTypes } from "./schemas";
 
 import { visionTool } from "@sanity/vision";
@@ -24,7 +24,7 @@ export default defineConfig({
     structureTool({ structure: deskStructure }),
     ...(isDev ? devOnlyPlugins : []),
     presentationTool({
-      locate,
+      resolve: { locations },
       previewUrl: {
         draftMode: {
           enable: `${previewUrl}/api/draft`,

@@ -10,20 +10,19 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@types/node": "20.2.5",
-    "@types/react": "18.2.9",
-    "@types/react-dom": "18.2.4",
-    "autoprefixer": "^10.4.13",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "eslint-config-studio-206": "workspace:*",
-    "next": "13.4.4",
-    "postcss": "^8.4.20",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "tailwind-config": "*",
-    "tailwind-variants": "^0.1.6",
-    "tailwindcss": "^3.2.4",
-    "typescript": "5.1.3",
-    "tsconfig": "workspace:*"
+    "next": "16.5.1",
+    "postcss": "^8.5.34",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-variants": "^4.1.0",
+    "tailwindcss": "^4.3.5",
+    "tsconfig": "workspace:*",
+    "typescript": "6.0.3"
   },
   "devDependencies": {
     "eslint": "^10.16.0"

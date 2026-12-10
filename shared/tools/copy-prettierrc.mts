@@ -6,12 +6,12 @@
  * - `./templates/sanity-pages/.prettierrc`
  */
 
-import fs from "fs-extra";
-import { templateSlugs } from "./constants";
+import fs from "fs";
+import { templateSlugs } from "./constants.mts";
 
 const outpath = (slug: string) => `./templates/${slug}/.prettierrc`;
 
 templateSlugs.forEach(slug => {
-  fs.copySync("./shared/src/.prettierrc", outpath(slug));
+  fs.cpSync("./shared/src/.prettierrc", outpath(slug));
   console.log("Updating .prettierrc for", slug);
 });

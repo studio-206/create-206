@@ -4,16 +4,12 @@ import { createApp, DownloadError } from "./create-app";
 import { isFolderEmpty } from "./helpers/is-folder-empty";
 import { validateNpmName } from "./helpers/validate-pkg";
 import packageJson from "./package.json";
-import chalk from "chalk";
 
-import Commander from "commander";
-import Conf from "conf";
 import fs from "fs";
 import path from "path";
 import prompts from "prompts";
 import checkForUpdate from "update-check";
-
-let projectPath: string = "";
+import { parseArgs, styleText } from "util";
 
 const handleSigTerm = () => process.exit(0);
 
@@ -31,61 +27,58 @@ const onPromptState = (state: any) => {
   }
 };
 
-const program = new Commander.Command(packageJson.name)
-  .version(packageJson.version)
-  .arguments("<project-directory>")
-  .usage(`${chalk.green("<project-directory>")} [options]`)
-  .action(name => {
-    projectPath = name;
-  })
-  .option(
-    "-t, --template [name]|[github-url]",
-    `
+const programName = packageJson.name;
 
-  An template to bootstrap the app with. You can use an template name
-  from the Create 206 repo or a GitHub URL. The URL can use
-  any branch and/or subdirectory
-`,
-  )
-  .option(
-    "--template-path <path-to-template>",
-    `
+const helpText = `Usage: ${programName} ${styleText("green", "<project-directory>")} [options]
 
-  In a rare case, your GitHub URL might contain a branch name with
-  a slash (e.g. bug/fix-1) and the path to the template (e.g. foo/bar).
-  In this case, you must specify the path to the template separately:
-  --template-path foo/bar
-`,
-  )
-  .option(
-    "--reset-preferences",
-    `
+Options:
+  -V, --version                        output the version number
+  -t, --template [name]|[github-url]
 
-  Explicitly tell the CLI to reset any stored preferences
-`,
-  )
-  .option(
-    "--branch <branch>",
-    `Specify a branch other than the repo's main branch to download a 
-    template from. This is useful for downloading testing a template 
-    that is not yet merged into the main branch.`,
-    "main",
-  )
-  .allowUnknownOption()
-  .parse(process.argv);
+    An template to bootstrap the app with. You can use an template name
+    from the Create 206 repo or a GitHub URL. The URL can use
+    any branch and/or subdirectory
+
+  --template-path <path-to-template>
+
+    In a rare case, your GitHub URL might contain a branch name with
+    a slash (e.g. bug/fix-1) and the path to the template (e.g. foo/bar).
+    In this case, you must specify the path to the template separately:
+    --template-path foo/bar
+
+  --branch <branch>                    Specify a branch other than the repo's main branch to download a
+                                       template from. This is useful for downloading testing a template
+                                       that is not yet merged into the main branch. (default: "main")
+  -h, --help                           display help for command
+`;
+
+const { values: options, positionals } = parseArgs({
+  args: process.argv.slice(2),
+  options: {
+    template: { type: "string", short: "t" },
+    "template-path": { type: "string" },
+    branch: { type: "string", default: "main" },
+    version: { type: "boolean", short: "V" },
+    help: { type: "boolean", short: "h" },
+  },
+  allowPositionals: true,
+  strict: false,
+});
+
+if (options.help) {
+  console.log(helpText);
+  process.exit(0);
+}
+
+if (options.version) {
+  console.log(packageJson.version);
+  process.exit(0);
+}
+
+let projectPath: string = typeof positionals[0] === "string" ? positionals[0] : "";
 
 async function run(): Promise<void> {
-  const conf = new Conf({ projectName: "create-next-app" });
-
-  if (program.resetPreferences) {
-    conf.clear();
-    console.log("Preferences reset successfully");
-    return;
-  }
-
-  if (typeof projectPath === "string") {
-    projectPath = projectPath.trim();
-  }
+  projectPath = projectPath.trim();
 
   if (!projectPath) {
     const res = await prompts({
@@ -111,10 +104,10 @@ async function run(): Promise<void> {
   if (!projectPath) {
     console.log(
       "\nPlease specify the project directory:\n" +
-        `  ${chalk.cyan(program.name())} ${chalk.green("<project-directory>")}\n` +
+        `  ${styleText("cyan", programName)} ${styleText("green", "<project-directory>")}\n` +
         "For example:\n" +
-        `  ${chalk.cyan(program.name())} ${chalk.green("my-next-app")}\n\n` +
-        `Run ${chalk.cyan(`${program.name()} --help`)} to see all options.`,
+        `  ${styleText("cyan", programName)} ${styleText("green", "my-next-app")}\n\n` +
+        `Run ${styleText("cyan", `${programName} --help`)} to see all options.`,
     );
     process.exit(1);
   }
@@ -125,17 +118,13 @@ async function run(): Promise<void> {
   const { valid, problems } = validateNpmName(projectName);
   if (!valid) {
     console.error(
-      `Could not create a project called ${chalk.red(
+      `Could not create a project called ${styleText(
+        "red",
         `"${projectName}"`,
       )} because of npm naming restrictions:`,
     );
 
-    problems!.forEach(p => console.error(`    ${chalk.red.bold("*")} ${p}`));
-    process.exit(1);
-  }
-
-  if (program.example === true) {
-    console.error("Please provide an example name or url, otherwise remove the example option.");
+    problems!.forEach(p => console.error(`    ${styleText(["red", "bold"], "*")} ${p}`));
     process.exit(1);
   }
 
@@ -150,8 +139,7 @@ async function run(): Promise<void> {
     process.exit(1);
   }
 
-  let template = typeof program.template === "string" && program.template.trim();
-  const preferences = (conf.get("preferences") || {}) as Record<string, boolean | string>;
+  let template = typeof options.template === "string" && options.template.trim();
   /**
    * If the user does not provide the necessary flags, prompt them for which
    * template to use.
@@ -184,8 +172,10 @@ async function run(): Promise<void> {
     await createApp({
       appPath: resolvedProjectPath,
       example: template ? template : undefined,
+      examplePath:
+        typeof options["template-path"] === "string" ? options["template-path"] : undefined,
       options: {
-        customBranch: program.branch,
+        customBranch: typeof options.branch === "string" ? options.branch : "main",
       },
     });
   } catch (reason) {
@@ -195,7 +185,6 @@ async function run(): Promise<void> {
 
     throw reason;
   }
-  conf.set("preferences", preferences);
 }
 
 const update = checkForUpdate(packageJson).catch(() => null);
@@ -207,10 +196,10 @@ async function notifyUpdate(): Promise<void> {
       const updateMessage = "pnpm add -g create-206-app";
 
       console.log(
-        chalk.yellow.bold("A new version of `create-206-app` is available!") +
+        styleText(["yellow", "bold"], "A new version of `create-206-app` is available!") +
           "\n" +
           "You can update by running: " +
-          chalk.cyan(updateMessage) +
+          styleText("cyan", updateMessage) +
           "\n",
       );
     }
@@ -226,9 +215,9 @@ run()
     console.log();
     console.log("Aborting installation.");
     if (reason.command) {
-      console.log(`  ${chalk.cyan(reason.command)} has failed.`);
+      console.log(`  ${styleText("cyan", reason.command)} has failed.`);
     } else {
-      console.log(chalk.red("Unexpected error. Please report it as a bug:") + "\n", reason);
+      console.log(styleText("red", "Unexpected error. Please report it as a bug:") + "\n", reason);
     }
     console.log();
 

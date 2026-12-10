@@ -3,13 +3,14 @@ import { PropsWithChildren } from "react";
 import { LiveQueryData } from "./LiveQueryData";
 
 import { Slot } from "@radix-ui/react-slot";
-import { QueryParams } from "@sanity/client";
+import type { QueryParams } from "@sanity/client";
+import type { QueryResponseInitial } from "@sanity/react-loader";
 
 type PreviewWrapperProps<T> = PropsWithChildren<{
   /**
-   * This should be an object which takes the properties as the child component
+   * The result of `loadQuery`, fetched in getStaticProps
    *  */
-  initialData: T;
+  initial: QueryResponseInitial<T>;
   isEnabled?: boolean;
   query?: string;
   params?: QueryParams;
@@ -30,20 +31,22 @@ export function LiveQueryWrapper<T>(props: PreviewWrapperProps<T>) {
     query = null,
     // With these params
     params = {},
+    // The data fetched on the server
+    initial,
     // Separate remaining props to pass to the child
     ...rest
   } = props;
 
-  // Render child, with the wrapper's initial data and props
+  // Render child with the server data
   if (!isEnabled || !query) {
-    const nonPreviewProps = { ...rest, ...props.initialData };
+    const nonPreviewProps = { ...rest, data: initial.data };
 
     return <Slot {...nonPreviewProps} />;
   }
 
-  // Swap initialData for live data
+  // Swap initial data for live data
   return (
-    <LiveQueryData initialData={props.initialData} query={query} params={params}>
+    <LiveQueryData initial={initial} query={query} params={params}>
       {props.children}
     </LiveQueryData>
   );

@@ -1,6 +1,6 @@
 import { Documentation } from "./components/Documentation";
 
-import { CogIcon } from "@sanity/icons";
+import { CogIcon } from "@sanity/icons/Cog";
 import { StructureBuilder } from "sanity/structure";
 
 export const deskStructure = (S: StructureBuilder) =>

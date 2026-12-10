@@ -1,8 +1,5 @@
-import { useNextSanityImage } from "next-sanity-image";
-import Image, { ImageProps } from "next/image";
+import { Image, type ImageProps } from "next-sanity/image";
 import { tv } from "tailwind-variants";
-
-import { getClient } from "@/sanity/client";
 
 import { ImageAsset, Image as ImageType } from "@sanity/types";
 
@@ -16,7 +13,7 @@ type ImageComponentProps = {
   layout?: "fill" | "contain";
   onClick?: () => void;
   sizes?: string;
-} & Omit<ImageProps, "src">;
+} & Omit<ImageProps, "src" | "alt">;
 
 const wrapper = tv({
   base: "block relative overflow-hidden",
@@ -32,14 +29,6 @@ const CMSImage = ({
   fit = "cover",
   sizes = "100vw",
 }: ImageComponentProps) => {
-  // Copy so the hook's return value isn't mutated below.
-  const imageProps = { ...useNextSanityImage(getClient(), src) };
-
-  if (layout === "fill") {
-    delete (imageProps as ImageProps).width;
-    delete (imageProps as ImageProps).height;
-  }
-
   const hashUrl = src.asset.metadata?.blurHash
     ? `/api/blurhash?blurhashUrl=${encodeURIComponent(src.asset.metadata.blurHash)}`
     : "";
@@ -48,13 +37,15 @@ const CMSImage = ({
     <div className={wrapper({ class: className })}>
       <Image
         onClick={onClick}
-        {...imageProps}
+        src={src}
+        projectId={process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}
+        dataset={process.env.NEXT_PUBLIC_SANITY_DATASET}
         priority={priority}
-        alt={alt}
+        alt={alt ?? src.alt ?? ""}
         placeholder={hashUrl ? "blur" : "empty"}
-        blurDataURL={hashUrl}
+        blurDataURL={hashUrl || undefined}
         sizes={sizes}
-        fill={layout === "fill" ? true : false}
+        fill={layout === "fill"}
         style={{ objectFit: fit === "cover" ? "cover" : "contain" }}
       />
     </div>

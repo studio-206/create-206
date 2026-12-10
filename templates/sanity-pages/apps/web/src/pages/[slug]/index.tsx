@@ -2,6 +2,7 @@ import { GetStaticPaths, InferGetStaticPropsType } from "next";
 import { SanityDocument } from "next-sanity";
 
 import { getClient } from "@/sanity/client";
+import { loadQuery } from "@/sanity/loader";
 import { POST_QUERY, POSTS_SLUG_QUERY, SETTINGS_QUERY } from "@/sanity/queries";
 import { token } from "@/sanity/token";
 
@@ -16,26 +17,30 @@ export default function SinglePost(props: InferGetStaticPropsType<typeof getStat
       isEnabled={isEnabled}
       query={POST_QUERY}
       params={props.params}
-      initialData={{ data: props.post }}
+      initial={props.initial}
     >
-      <Post data={props.post} />
+      <Post data={props.initial.data} />
     </LiveQueryWrapper>
   );
 }
 
-export const getStaticProps = async ({ params = {}, draftMode = false }) => {
-  const client = getClient(draftMode ? token : undefined);
-
-  const post = await client.fetch(POST_QUERY, params);
-  const settings = await client.fetch<SanityDocument[]>(SETTINGS_QUERY);
+export const getStaticProps = async ({
+  params = {},
+  draftMode = false,
+}: {
+  params?: Record<string, string>;
+  draftMode?: boolean;
+}) => {
+  const previewToken = draftMode ? token : undefined;
+  const initial = await loadQuery<SanityDocument>(POST_QUERY, params, previewToken);
+  const settings = await getClient(previewToken).fetch<SanityDocument[]>(SETTINGS_QUERY);
 
   return {
     props: {
-      post,
+      initial,
       settings,
       params,
       draftMode,
-      token: draftMode ? token : "",
     },
   };
 };

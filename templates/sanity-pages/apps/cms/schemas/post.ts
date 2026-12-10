@@ -21,7 +21,7 @@ export default defineType({
         maxLength: 96,
       },
       validation: (Rule) =>
-        Rule.required().custom((value: { current: string }) => {
+        Rule.required().custom((value) => {
           if (!isValidSlug(value?.current)) return "The slug has to have a valid format.";
 
           return true;

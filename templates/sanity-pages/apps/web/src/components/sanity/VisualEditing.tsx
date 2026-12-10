@@ -1,44 +1,13 @@
-import { useRouter } from "next/router";
-import { useEffect, useRef, useState } from "react";
+import { getClient, studioUrl } from "@/sanity/client";
+import { useLiveMode } from "@/sanity/loader";
 
-import { enableOverlays, HistoryAdapterNavigate } from "@sanity/overlays";
+import { VisualEditing as SanityVisualEditing } from "@sanity/visual-editing/next-pages-router";
+
+// Browser client for Live Mode; drafts are streamed from the Studio, so no token is needed here.
+const client = getClient().withConfig({ stega: { enabled: true, studioUrl } });
 
 export default function VisualEditing() {
-  const router = useRouter();
-  const routerRef = useRef(router);
-  const [navigate, setNavigate] = useState<HistoryAdapterNavigate | undefined>();
+  useLiveMode({ client, studioUrl });
 
-  useEffect(() => {
-    routerRef.current = router;
-  }, [router]);
-  useEffect(() => {
-    const disable = enableOverlays({
-      history: {
-        subscribe: (navigate) => {
-          setNavigate(() => navigate);
-          return () => setNavigate(undefined);
-        },
-        update: (update) => {
-          switch (update.type) {
-            case "push":
-              return routerRef.current.push(update.url);
-            case "pop":
-              return routerRef.current.back();
-            case "replace":
-              return routerRef.current.replace(update.url);
-            default:
-              throw new Error(`Unknown update type: ${update.type}`);
-          }
-        },
-      },
-    });
-    return () => disable();
-  }, []);
-  useEffect(() => {
-    if (navigate && router.isReady) {
-      navigate({ type: "push", url: router.asPath });
-    }
-  }, [navigate, router.asPath, router.isReady]);
-
-  return null;
+  return <SanityVisualEditing />;
 }

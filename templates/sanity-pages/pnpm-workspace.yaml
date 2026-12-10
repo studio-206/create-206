@@ -6,10 +6,3 @@ autoInstallPeers: true
 preferWorkspacePackages: true
 recursiveInstall: true
 linkWorkspacePackages: true
-
-allowBuilds:
-  esbuild: true
-
-# Keep a single @types/react across apps/web and apps/cms until both move to React 19.
-overrides:
-  "@types/react": 18.2.9

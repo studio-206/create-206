@@ -9,7 +9,7 @@ function blurHashToDataBuffer(hash: string, width: number, height: number, punch
 // thanks to https://github.com/wheany/js-png-encoder
 function parsePixelsToBuffer(pixels: Uint8ClampedArray, width: number, height: number) {
   const pixelsString = Array.from(pixels)
-    .map(byte => String.fromCharCode(byte))
+    .map((byte) => String.fromCharCode(byte))
     .join("");
   const pngString = generatePng(width, height, pixelsString);
   const buffer = Buffer.from(getPngArray(pngString));
@@ -54,7 +54,6 @@ function generatePng(width: number, height: number, rgbaString: string) {
 
     for (let i = 0; i < data.length; i += MAX_STORE_LENGTH) {
       remaining = data.length - i;
-      blockType = "";
 
       if (remaining <= MAX_STORE_LENGTH) {
         blockType = String.fromCharCode(0x01);

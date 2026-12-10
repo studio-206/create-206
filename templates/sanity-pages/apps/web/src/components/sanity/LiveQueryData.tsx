@@ -1,16 +1,17 @@
-import { Slot } from "@radix-ui/react-slot";
-import { QueryParams } from "@sanity/client";
 import { useLiveQuery } from "next-sanity/preview";
 import { PropsWithChildren } from "react";
 
-type PreviewDataProps<T = any> = PropsWithChildren<{
+import { Slot } from "@radix-ui/react-slot";
+import { QueryParams } from "@sanity/client";
+
+type PreviewDataProps<T = unknown> = PropsWithChildren<{
   initialData: T;
   query: string;
   params: QueryParams;
 }>;
 
 // Browser-only preview component
-export function LiveQueryData<T = any>(props: PreviewDataProps<T>) {
+export function LiveQueryData<T = unknown>(props: PreviewDataProps<T>) {
   const { initialData, query, params = {}, ...rest } = props;
   const [data] = useLiveQuery(initialData, query, params);
 

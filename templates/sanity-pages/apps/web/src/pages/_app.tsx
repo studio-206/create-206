@@ -1,12 +1,12 @@
 // ./src/pages/_app.tsx
+import { AppProps } from "next/app";
+import { lazy, Suspense } from "react";
 
 import { SanityImage } from "@/components/CMSImage";
 import { Layout } from "@/components/Layout";
 import { SEOType } from "@/components/SEO";
-import "@/styles/globals.css";
 
-import { AppProps } from "next/app";
-import { lazy, Suspense } from "react";
+import "@/styles/globals.css";
 
 export interface SharedPageProps {
   draftMode: boolean;
@@ -26,6 +26,8 @@ export default function App({ Component, pageProps }: AppProps<SharedPageProps>)
 
   return draftMode ? (
     <PreviewProvider token={token}>
+      {/* Full page navigation is required to hit the API route. */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
       <a href="/api/disable-draft" className="fixed bottom-4 right-4 z-50 bg-red-500 p-2 shadow-lg">
         Exit live preview
       </a>

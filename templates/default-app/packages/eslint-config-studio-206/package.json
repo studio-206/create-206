@@ -1,14 +1,20 @@
 {
   "name": "eslint-config-studio-206",
   "version": "0.0.0",
+  "private": true,
+  "type": "module",
   "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
   "license": "MIT",
   "dependencies": {
-    "eslint-config-next": "14.1.0",
-    "@studio206/eslint-config": "latest",
-    "next": "14.1.0"
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "eslint-config-next": "^16.5.1"
   },
-  "publishConfig": {
-    "access": "public"
+  "peerDependencies": {
+    "eslint": "^10.16.0",
+    "typescript": ">=4.8.4 <6.1.0"
   }
 }

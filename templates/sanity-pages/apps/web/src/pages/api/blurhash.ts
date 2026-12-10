@@ -1,4 +1,5 @@
 import { NextApiRequest, NextApiResponse } from "next";
+
 import getBlurData from "@/utils/use-blurhash";
 
 export default function handler(req: NextApiRequest, res: NextApiResponse) {

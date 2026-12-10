@@ -1,11 +1,12 @@
+import { deskStructure } from "./deskStructure";
+import { locate } from "./lib/locate";
 import { schemaTypes } from "./schemas";
+
 import { visionTool } from "@sanity/vision";
 import { defineConfig } from "sanity";
-import { structureTool } from "sanity/structure";
 import { isDev } from "sanity";
-import { deskStructure } from "./deskStructure";
 import { presentationTool } from "sanity/presentation";
-import { locate } from "./lib/locate";
+import { structureTool } from "sanity/structure";
 
 const devOnlyPlugins = [visionTool()];
 

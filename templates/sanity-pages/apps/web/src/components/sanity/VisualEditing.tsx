@@ -1,6 +1,7 @@
-import { enableOverlays, HistoryAdapterNavigate } from "@sanity/overlays";
 import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
+
+import { enableOverlays, HistoryAdapterNavigate } from "@sanity/overlays";
 
 export default function VisualEditing() {
   const router = useRouter();

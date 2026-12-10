@@ -1,7 +1,9 @@
-import { token } from "@/sanity/token";
-import { validatePreviewUrl } from "@sanity/preview-url-secret";
 import type { NextApiRequest, NextApiResponse } from "next";
 import { createClient } from "next-sanity";
+
+import { token } from "@/sanity/token";
+
+import { validatePreviewUrl } from "@sanity/preview-url-secret";
 
 const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,

@@ -67,5 +67,7 @@ Shared code that is used across multiple templates is kept in the `./shared` dir
 
 ## Publishing updates
 
-- Bump the version in the `package.json`.
-- Run `npm publish` in the root folder (make sure to have all the publishing rights in the [studio206 npm org](https://www.npmjs.com/org/studio206).)
+1. Bump `version` in `package.json` on `main` and commit it as "bumped version to X". Check the version isn't already on npm first: `npm view create-206-app versions`.
+2. Run `npm publish` in the root folder (`prepublishOnly` builds `dist/`). Make sure to have all the publishing rights in the [studio206 npm org](https://www.npmjs.com/org/studio206).
+3. Create a GitHub release `vX` on the commit you published, with short notes. Put breaking changes first.
+4. If a version goes out by mistake, deprecate it with `npm deprecate create-206-app@X "<reason>"`. Unpublishing usually isn't allowed, and a version number can never be reused.

@@ -1,3 +1,7 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --color-brandblue: #695cff;
+  --color-brandred: #ff4a00;
+}
+
